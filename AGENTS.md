@@ -38,7 +38,7 @@ A learning portal about engineering work with AI agents (currently ULTIMATE Vibe
 - Check UI changes at 320/360/768/1024/1440 px, with the keyboard and in reduced motion.
 
 ## Commands
-Node.js 22.x, ≥ 22.13 (`engines` `^22.13.0`: Vercel picks the major from it); the reference is `.nvmrc` (22.22.0, bundled npm 10.9.4).
+Node.js 24.x (Active LTS), ≥ 24.14 (`engines` `^24.14.0`: Vercel picks the major from it); the reference is `.nvmrc` (24.14.0, bundled npm 11.9.0). Moved from 22.x in P1-20 (ADR-0002, section "P1-20").
 - Install: `npm ci` (lockfile is in sync). `package-lock.json` changes only via `npm install` with the same npm version and only in a ticket where it is in scope.
 - Content: `npm run content` — compilation, search, anchors, Mermaid SVG (new diagrams need Chrome, `MERMAID_CHROME_PATH`), coverage audit.
 - Checks: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` (with publication audit).

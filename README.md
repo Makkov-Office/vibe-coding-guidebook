@@ -4,7 +4,7 @@ A learning portal written for the author's brother: 22 learning chapters, orient
 
 ## Running and checking
 
-Node.js 22.x, at least 22.13 (`engines` `^22.13.0`), and npm (the reference version is in `.nvmrc`, e.g. `nvm use`): `npm ci`, then `npm run dev`. The address is printed in the terminal. Production: `npm run build`, then `npm start`.
+Node.js 24.x, at least 24.14 (`engines` `^24.14.0`), and npm (the reference version is in `.nvmrc`, e.g. `nvm use`): `npm ci`, then `npm run dev`. The address is printed in the terminal. Production: `npm run build`, then `npm start`.
 
 - `npm run doctor` — environment check: Node against `engines` and `.nvmrc`, npm, consistency of `package.json` / `package-lock.json` / `node_modules`, the branch and a clean git tree, Chrome for Mermaid. FAIL (exit 1) — an unsuitable Node or `node_modules` does not match the lockfile; WARN — working on `main`, a dirty tree, Node differs from `.nvmrc`, no Chrome while SVGs are reused.
 - `npm run validate` — a single entry point for checking the project: `content`, `test`, `typecheck`, `lint`, `build` in sequence; the first FAIL stops the rest (SKIP). Then validate compares `git status` before and after: any new change (stale generated files, new untracked files) is a FAIL, with no exceptions. The `typecheck` cache (`tsconfig.tsbuildinfo`, `incremental: true`) is not tracked by git and is ignored (`*.tsbuildinfo` in `.gitignore`). Exit 0 only on an overall PASS.

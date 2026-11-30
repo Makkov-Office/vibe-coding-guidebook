@@ -171,3 +171,11 @@ Founder decision 2026-10-23 11:57 UTC: "turn on production" — after the P1-08 
 Unchanged: preview on every PR and Deployment Protection (Vercel Authentication, `all_except_custom_domains`), framework, install/build command, Node from `engines`. No custom domain is attached; ChatGPT Sites and `.openai/hosting.json` are not touched, both addresses run in parallel, and a redirect is a founder decision (brief, section 16). Rollback: restore rules 1–2 in `vercel.json` (a separate PR) and, if needed, Instant Rollback in Vercel — by founder decision.
 
 Post-merge check (evidence in PR P1-16): a production deploy READY on the merge commit SHA, `target: production`, the project domain `vibe-coding-guidebook-ivory.vercel.app` points to it; 29 pages, `/handbook.md` and 404 as on preview; `X-Robots-Tag` on production; access without signing in to Vercel.
+
+## P1-20: Node.js 24
+
+Founder decision 2026-11-30: move the project from Node.js 22.x to 24.x instead of pinning an older major. There was no technical reason for 22.x: it was the version of the original Codex environment, and a build on Node 24 had simply not been checked (see the Node.js line in the spike findings above).
+
+- `.nvmrc` 22.22.0 → 24.14.0; `engines.node` `^22.13.0` → `^24.14.0` (Vercel takes the major from `engines`, which overrides Project Settings; Supported Node.js versions: 24.x is the default). `package-lock.json`: only `packages[""].engines.node` changes (`npm install --package-lock-only`). CI reads `.nvmrc` (`node-version-file`), so both jobs run on 24.14.0.
+- Local evidence, 2026-11-30, founder's PC (Windows), Node 24.14.0, npm 11.9.0, `main` 7c76651: `npm ci` PASS; `content`, `typecheck`, `lint`, `build` (publication audit, 327 files) PASS; `npm test` 284/342 — the 58 failures are the guard-git hook tests and the "hooks executable" check of the Agent Pack, which need bash/python3 and Unix permissions and fail on Windows regardless of the Node version; e2e 93/93 PASS (msedge). The Linux CI run on this PR's HEAD is the evidence for the full suite.
+- Vercel: the project setting `nodeVersion` is still 22.x; `engines` overrides it, so the next deploy builds on 24.x. Changing the setting itself is a hosting action and stays with the founder.
